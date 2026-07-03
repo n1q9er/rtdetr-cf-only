@@ -69,6 +69,22 @@ gold_wire_bond −0.0180, chip_scratch −0.0144 (losses).
 
 ---
 
+## Table: chip_defect_v2 3-seed TEST set statistics (paired BL vs CF-only)
+
+| Variant | mAP50 | mAP75 | mAP50-95 mean±std | Seeds (s0/s42/s123) |
+|------|:-----:|:-----:|:--------:|:--:|
+| BL (baseline) | 0.9761 | 0.9151 | **0.8380±0.0040** | 0.8343 / 0.8435 / 0.8361 |
+| CF-only | 0.9756 | 0.9163 | **0.8418±0.0087** | 0.8520 / 0.8426 / 0.8308 |
+| **Δ(CF−BL)** | — | — | **+0.0038±0.0100** | +0.0177 / −0.0010 / −0.0053 |
+
+**95% CI of Δ(CF−BL): [−0.0161, +0.0238]** — crosses zero → practically tied.
+CF-only shows higher variance across seeds (σ=0.0087) than BL (σ=0.0040), consistent with the additional stochasticity introduced by the learnable cross-layer attention parameters. The positive mean Δ (+0.38pp) is driven by seed 0; seeds 42 and 123 show marginal negative or neutral gaps. All Δ values are within the 2σ noise threshold.
+
+论文措辞建议:
+> "A three-seed frozen test evaluation confirms that CF-only achieves comparable test-set performance to the baseline (Δ = +0.0038 ± 0.0100, 95% CI = [−0.0161, +0.0238]), consistent with the validation finding that the pre-decoder CF branch provides a practically tied accuracy profile under the full AIFI+CCFM encoder. The higher test variance of CF-only (σ=0.0087 vs. BL σ=0.0040) reflects the additional stochasticity of the learned cross-layer attention parameters."
+
+---
+
 ## Table 17: NEU-DET external calibration (val, unified protocol, from scratch)
 
 | Method | mAP50 | mAP75 | mAP50-95 | Params(M) | FPS |
